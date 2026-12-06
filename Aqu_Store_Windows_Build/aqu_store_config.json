@@ -1,0 +1,35 @@
+{
+  "game_title": "ROB RUN",
+  "enabled": true,
+  "active_profile": "Мой прицел",
+  "profiles": {
+    "Мой прицел": {
+      "shape": "Точка",
+      "size": 5,
+      "thickness": 2,
+      "color": "#ffffff",
+      "outline": true,
+      "opacity": 100
+    },
+    "Зелёный крест": {
+      "shape": "Крест",
+      "size": 22,
+      "thickness": 2,
+      "color": "#00ff66",
+      "outline": true,
+      "opacity": 100
+    },
+    "Круг": {
+      "shape": "Круг",
+      "size": 20,
+      "thickness": 2,
+      "color": "#00ff66",
+      "outline": true,
+      "opacity": 100
+    }
+  },
+  "color_enabled": false,
+  "color_preset": "Яркие цвета",
+  "brightness": 0,
+  "volume": 75
+}
