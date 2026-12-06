@@ -1,0 +1,43 @@
+name: Build Aqu Store for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+
+      - name: Build EXE
+        run: >
+          python -m PyInstaller
+          --noconfirm
+          --clean
+          --onefile
+          --windowed
+          --name "Aqu Store"
+          Aqu_Store_Windows_Build/aqu_store.py
+
+      - name: Copy config
+        shell: pwsh
+        run: |
+          Copy-Item Aqu_Store_Windows_Build/aqu_store_config.json dist/
+          Copy-Item Aqu_Store_Windows_Build/README.txt dist/
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aqu-Store-Windows
+          path: dist/*
